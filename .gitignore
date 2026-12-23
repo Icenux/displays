@@ -1,6 +1,10 @@
 # Package build output (packaging/package.sh)
 /dist/
 
+# Local environment and secrets
+.env
+.env.*
+
 # Editors and OS
 *.swp
 *~

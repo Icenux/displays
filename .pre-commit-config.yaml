@@ -1,10 +1,13 @@
 # Checks before each commit. Enable them once per clone with `pre-commit install`.
-# Hooks are pinned to a commit SHA, the version is in the comment.
+# Hooks are pinned to a commit SHA, the version is in the comment. gitleaks also runs before each push.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # v8.30.1
     hooks:
       - id: gitleaks
+        stages: [pre-commit, pre-push]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
     hooks:
