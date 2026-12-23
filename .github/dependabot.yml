@@ -2,7 +2,8 @@ version: 2
 updates:
   # Actions are pinned to commit SHAs, so they never update on their own. Dependabot bumps the SHA and the
   # version comment together. nfpm (NFPM_VERSION + NFPM_SHA256 in release.yml and ci.yml) is not covered by
-  # Dependabot: bump it by hand, in both files. The script itself has no package dependencies.
+  # Dependabot: bump it by hand, in both files. Neither are the container images in release.yml (pinned to a
+  # digest): refresh those by hand too. The script itself has no package dependencies.
   - package-ecosystem: github-actions
     directory: /
     schedule:
