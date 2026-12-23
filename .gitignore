@@ -1,0 +1,12 @@
+# Package build output (packaging/package.sh)
+/dist/
+
+# Editors and OS
+*.swp
+*~
+.vscode/
+.idea/
+.DS_Store
+
+# Local Claude Code settings
+.claude/settings.local.json
