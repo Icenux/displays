@@ -40,9 +40,27 @@ command -v jq >/dev/null || { echo "jq not found - required to read the composit
 
 # --- detekce kompozitoru ------------------------------------------------------
 # WM je jediny prepinac, na kterem zavisi cely backendovy blok nize.
+# Shell spusteny mimo relaci Sway (tmux server nastartovany pred Sway, SSH, TTY)
+# SWAYSOCK nezdedi, nebo zdedi socket uz ukoncene instance. Kdyz nastaveny
+# socket neodpovida, dohleda se zivy v XDG_RUNTIME_DIR a vyexportuje se, aby ho
+# pouzila vsechna dalsi volani swaymsg.
+find_sway_socket() {
+  local sock
+  if [[ -n ${SWAYSOCK:-} ]] && swaymsg -t get_version >/dev/null 2>&1; then
+    return 0
+  fi
+  for sock in "${XDG_RUNTIME_DIR:-/run/user/$UID}"/sway-ipc."$UID".*.sock; do
+    [[ -S $sock ]] || continue
+    if swaymsg -s "$sock" -t get_version >/dev/null 2>&1; then
+      export SWAYSOCK="$sock"
+      return 0
+    fi
+  done
+  return 1
+}
+
 detect_wm() {
-  if [[ -n ${SWAYSOCK:-} ]] && command -v swaymsg >/dev/null 2>&1 &&
-     swaymsg -t get_version >/dev/null 2>&1; then
+  if command -v swaymsg >/dev/null 2>&1 && find_sway_socket; then
     WM="sway"
   elif command -v hyprctl >/dev/null 2>&1 && hyprctl version >/dev/null 2>&1; then
     # Od Omarchy 4 (Quattro) je aktivni konfigurace hyprland.lua, ne
