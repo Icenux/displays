@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
+- Sway is detected in shells that did not inherit `$SWAYSOCK` or hold the socket of an ended session (for example a tmux server started before Sway): the live socket is looked up in `$XDG_RUNTIME_DIR`.
 - CI: the package content check no longer pipes `tar` into `grep -q` (SIGPIPE under `pipefail`).
 
 ## [1.0.1] - 2026-11-25

@@ -33,7 +33,7 @@ The backend is detected automatically at startup and shown in the header.
 
 | Backend | Detected when | Live changes | Saved layout |
 |---------|---------------|--------------|--------------|
-| `sway` | `$SWAYSOCK` is set and `swaymsg` answers | `swaymsg output …` | `~/.local/state/displays/outputs.conf`, `include`d from `~/.config/sway/config` |
+| `sway` | `swaymsg` answers on `$SWAYSOCK` or on a live socket found in `$XDG_RUNTIME_DIR` | `swaymsg output …` | `~/.local/state/displays/outputs.conf`, `include`d from `~/.config/sway/config` |
 | `hypr-lua` | `hyprctl` works and `~/.config/hypr/hyprland.lua` exists (Omarchy 4 "Quattro" and newer) | `hyprctl eval` with `hl.monitor{…}` | `~/.local/state/omarchy/displays/monitors.lua`, `dofile`d from `hyprland.lua` |
 | `hypr-conf` | `hyprctl` works, classic `hyprland.conf` | `hyprctl keyword monitor` | `~/.local/state/omarchy/displays/monitors.conf`, `source`d from `hyprland.conf` |
 
